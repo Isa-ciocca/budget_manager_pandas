@@ -1,0 +1,34 @@
+[
+  {
+    "id": "T001",
+    "date": "2026-11-01",
+    "kind": "income",
+    "category": "work",
+    "amount": 1500.0,
+    "currency": "EUR"
+  },
+  {
+    "id": "T002",
+    "date": "2026-11-02",
+    "kind": "expense",
+    "category": "rent",
+    "amount": 650.0,
+    "currency": "EUR"
+  },
+  {
+    "id": "T003",
+    "date": "2026-11-03",
+    "kind": "expense",
+    "category": "food",
+    "amount": 18.5,
+    "currency": "EUR"
+  },
+  {
+    "id": "T004",
+    "date": "2026-11-05",
+    "kind": "expense",
+    "category": "gas",
+    "amount": 45.2,
+    "currency": "EUR"
+  }
+]
