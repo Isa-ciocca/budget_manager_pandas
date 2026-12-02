@@ -52,3 +52,14 @@ def validate_currency(currency):
         allowed = ", ".join(sorted(ALLOWED_CURRENCIES))
         raise ValueError(f"currency must be one of {allowed}, got '{currency}'")
     return currency
+
+
+def validate_month(month):
+    error_message = f"month must look like YYYY-MM, got '{month}'"
+    if len(month) != 7:
+        raise ValueError(error_message)
+    try:
+        datetime.strptime(month, "%Y-%m")
+    except ValueError:
+        raise ValueError(error_message)
+    return month

@@ -1,5 +1,5 @@
 import pandas as pd
-
+from budget_manager.validation import validate_category, validate_month
 
 def round_money(table, columns):
     for column in columns:
@@ -37,3 +37,35 @@ def monthly_summary(valid):
     )
     summary["balance"] = summary["income"] - summary["expenses"]
     return round_money(summary, ["income", "expenses", "balance"])
+
+
+def expense_ranking(valid):
+    expenses = valid.loc[valid["kind"] == "expense"]
+    ranking = expenses.groupby(["currency", "category"], as_index=False).agg(
+        total_expenses=("amount", "sum"),
+    )
+    ranking["currency_total_expenses"] = ranking.groupby("currency")["total_expenses"].transform("sum")
+    ranking["percentage_of_currency_expenses"] = (
+        ranking["total_expenses"] / ranking["currency_total_expenses"] * 100
+    )
+    ranking = ranking.sort_values(
+        ["currency", "total_expenses", "category"], ascending=[True, False, True]
+    )
+    return round_money(
+        ranking,
+        ["total_expenses", "currency_total_expenses", "percentage_of_currency_expenses"],
+    )
+
+
+def currencies_without_expenses(valid):
+    summary = overview(valid)
+    return summary.loc[summary["expenses"] == 0, "currency"].tolist()
+
+
+def filter_transactions(valid, month=None, category=None):
+    filtered = add_helper_columns(valid)
+    if month is not None:
+        filtered = filtered.loc[filtered["month"] == validate_month(month)]
+    if category is not None:
+        filtered = filtered.loc[filtered["category"] == validate_category(category)]
+    return filtered[list(valid.columns)]
