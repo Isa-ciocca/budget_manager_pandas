@@ -106,12 +106,11 @@ def print_reports(selected, args):
         print(f"{currency}: total expenses are 0, category percentage is N/A")
 
 
-def export_reports(selected, args):
-    folder = Path(args.output_dir)
-    input_file = Path(args.file).resolve()
+def export_reports(selected, input_file, output_dir):
+    folder = Path(output_dir)
     for name in REPORT_FILES:
-        if (folder / name).resolve() == input_file:
-            raise ValueError(f"refusing to overwrite the input file {args.file}, choose another --output-dir")
+        if (folder / name).resolve() == Path(input_file).resolve():
+            raise ValueError(f"refusing to overwrite the input file {input_file}, choose another --output-dir")
     folder.mkdir(parents=True, exist_ok=True)
     monthly_summary(selected).to_csv(folder / REPORT_FILES[0], index=False)
     expense_ranking(selected).to_csv(folder / REPORT_FILES[1], index=False)
@@ -147,7 +146,7 @@ def main():
             return
         if args.command == "export":
             selected = select_transactions(args)
-            export_reports(selected, args)
+            export_reports(selected, args.file, args.output_dir)
             return
         if args.command == "export-csv":
             export_json_to_csv(args.output)
