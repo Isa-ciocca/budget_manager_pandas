@@ -1,0 +1,8 @@
+currency,category,total_expenses,currency_total_expenses,percentage_of_currency_expenses
+EUR,rent,1300.0,2170.25,59.9
+EUR,food,239.55,2170.25,11.04
+EUR,shopping,219.9,2170.25,10.13
+EUR,gas,215.8,2170.25,9.94
+EUR,school,195.0,2170.25,8.99
+USD,shopping,105.0,130.0,80.77
+USD,food,25.0,130.0,19.23
