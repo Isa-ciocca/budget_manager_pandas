@@ -1,5 +1,6 @@
 ALLOWED_KINDS = {"expense", "income"}
 ALLOWED_CATEGORIES = {"work", "school", "food", "gas", "rent", "shopping"}
+ALLOWED_CURRENCIES = {"EUR", "USD", "GBP"}
 DEFAULT_CURRENCY = "EUR"
 REQUIRED_COLUMNS = ["id", "date", "kind", "category", "amount", "currency"]
 
