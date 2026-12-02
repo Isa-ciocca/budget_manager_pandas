@@ -1,0 +1,16 @@
+id,date,kind,category,amount,currency
+X001,2026-11-01,income,work,1000.00,EUR
+X002,2026-11-03,expense,food,20.00,EUR
+X002,2026-11-04,expense,gas,30.00,EUR
+X003,2026-02-31,expense,food,15.00,EUR
+X004,03/11/2026,expense,food,15.00,EUR
+X005,2026-11-05,expense,food,abc,EUR
+X006,2026-11-05,expense,food,0,EUR
+X007,2026-11-05,expense,food,-12.50,EUR
+X008,2026-11-05,expense,food,nan,EUR
+X009,2026-11-05,expense,food,inf,EUR
+X010,2026-11-05,expense,gift,10.00,EUR
+X011,2026-11-05,expense,banana,10.00,EUR
+X012,2026-11-05,expense,food,10.00,JPY
+,2026-11-05,expense,food,10.00,EUR
+X013,2026-11-05,expense,food,,EUR
