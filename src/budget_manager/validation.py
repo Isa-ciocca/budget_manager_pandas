@@ -63,3 +63,13 @@ def validate_month(month):
     except ValueError:
         raise ValueError(error_message)
     return month
+
+
+VALIDATORS = {
+    "id": validate_id,
+    "date": validate_date,
+    "kind": validate_kind,
+    "category": validate_category,
+    "amount": validate_amount,
+    "currency": validate_currency,
+}

@@ -3,14 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 from budget_manager.models import REQUIRED_COLUMNS
-from budget_manager.validation import (
-    validate_id,
-    validate_date,
-    validate_kind,
-    validate_category,
-    validate_amount,
-    validate_currency,
-)
+from budget_manager.validation import VALIDATORS
 
 def load_transactions_csv(path):
     path = Path(path)
@@ -28,16 +21,6 @@ def load_transactions_csv(path):
     if len(transactions) == 0:
         raise ValueError(f"file {path} has a header but no transactions")
     return transactions
-
-
-VALIDATORS = {
-    "id": validate_id,
-    "date": validate_date,
-    "kind": validate_kind,
-    "category": validate_category,
-    "amount": validate_amount,
-    "currency": validate_currency,
-}
 
 
 def find_duplicate_ids(transactions):

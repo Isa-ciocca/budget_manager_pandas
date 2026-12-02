@@ -2,6 +2,8 @@ import csv
 import json
 from datetime import datetime
 from pathlib import Path
+from budget_manager.models import REQUIRED_COLUMNS
+from budget_manager.validation import VALIDATORS
 
 
 def load_transactions(path):
@@ -10,9 +12,36 @@ def load_transactions(path):
         return []
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f)
+            records = json.load(f)
     except ValueError:
         raise ValueError(f"{path} is not valid JSON, fix or delete the file")
+    check_records(records, path)
+    return records
+
+
+def check_records(records, path):
+    if not isinstance(records, list):
+        raise ValueError(f"{path} must contain a list of transactions")
+    problems = []
+    seen_ids = set()
+    for number, record in enumerate(records, start=1):
+        if not isinstance(record, dict):
+            problems.append(f"record {number} is not a transaction")
+            continue
+        missing = [column for column in REQUIRED_COLUMNS if column not in record]
+        if missing:
+            problems.append(f"record {number} is missing {', '.join(missing)}")
+            continue
+        for column in REQUIRED_COLUMNS:
+            try:
+                VALIDATORS[column](str(record[column]).strip())
+            except ValueError as error:
+                problems.append(f"record {number}: {error}")
+        if record["id"] in seen_ids:
+            problems.append(f"record {number}: duplicate id '{record['id']}'")
+        seen_ids.add(record["id"])
+    if problems:
+        raise ValueError(f"{path} has invalid records, fix or delete the file: " + "; ".join(problems))
 
 
 def save_transactions(transactions, path):
