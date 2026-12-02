@@ -9,7 +9,7 @@ X006,2026-11-05,expense,food,0,EUR
 X007,2026-11-05,expense,food,-12.50,EUR
 X008,2026-11-05,expense,food,nan,EUR
 X009,2026-11-05,expense,food,inf,EUR
-X010,2026-11-05,expense,gift,10.00,EUR
+X010,2026-11-05,gift,food,10.00,EUR
 X011,2026-11-05,expense,banana,10.00,EUR
 X012,2026-11-05,expense,food,10.00,JPY
 ,2026-11-05,expense,food,10.00,EUR
