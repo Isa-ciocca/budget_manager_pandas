@@ -169,4 +169,4 @@ so these findings describe this sample only, not a real spending pattern.
 
 ## Submitted version
 
-Commit: (added in the final step)
+Commit: `2723eae` (all code, data, tests and documentation; the next commit only adds this line)
