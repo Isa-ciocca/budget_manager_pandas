@@ -11,7 +11,7 @@ Requirements: Python 3.13 (tested with 3.13.7), pandas (tested with 2.3.2) and p
 ```
 python3 -m pip install pandas pytest
 ```
-The project settings are in `pyproject.toml`.   ← this sentence is not in your file
+The project settings are in `pyproject.toml`.
 
 All commands are run from the `src` folder:
 
@@ -172,4 +172,4 @@ so these findings describe this sample only, not a real spending pattern.
 
 ## Submitted version
 
-Commit: `fd8e758` (all code, data, tests and documentation; the next commit only updates this line)
+Commit: `fd8e758` (all code, data, tests and documentation; later commits only edit README.md)
