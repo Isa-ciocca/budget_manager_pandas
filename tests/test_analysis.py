@@ -11,7 +11,7 @@ from budget_manager.analysis import (
     overview,
 )
 from budget_manager.cli import export_reports
-from budget_manager.dataset import load_transactions_csv, split_valid_invalid
+from budget_manager.dataset import InvalidSchemaError, load_transactions_csv, split_valid_invalid
 from budget_manager.storage import load_transactions
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -108,20 +108,42 @@ def test_missing_columns_are_reported(tmp_path):
     file_path.write_text("id,date,kind,amount\nT1,2026-10-01,income,5\n", encoding="utf-8")
     try:
         load_transactions_csv(file_path)
-        assert False, "expected a ValueError for missing columns"
-    except ValueError as error:
+        assert False, "expected an InvalidSchemaError for missing columns"
+    except InvalidSchemaError as error:
         assert "missing columns: category, currency" in str(error)
 
 
-def test_missing_and_empty_files_are_reported(tmp_path):
+def test_missing_file_is_reported(tmp_path):
+    try:
+        load_transactions_csv(tmp_path / "nope.csv")
+        assert False, "expected a FileNotFoundError for a missing file"
+    except FileNotFoundError as error:
+        assert "does not exist" in str(error)
+
+
+def test_empty_file_is_reported(tmp_path):
     empty_file = tmp_path / "empty.csv"
     empty_file.write_text("", encoding="utf-8")
-    for path, expected in [(tmp_path / "nope.csv", "does not exist"), (empty_file, "is empty")]:
-        try:
-            load_transactions_csv(path)
-            assert False, f"expected a ValueError for {path}"
-        except ValueError as error:
-            assert expected in str(error)
+    try:
+        load_transactions_csv(empty_file)
+        assert False, "expected a ValueError for an empty file"
+    except ValueError as error:
+        assert "is empty" in str(error)
+
+
+def test_spaces_around_values_are_ignored_and_duplicates_still_found(tmp_path):
+    file_path = tmp_path / "spaces.csv"
+    file_path.write_text(
+        "id,date,kind,category,amount,currency\n"
+        " T1 , 2026-10-01 , income , work , 5 , EUR \n"
+        "T1,2026-10-02,expense,food,3,EUR\n"
+        " T2 , 2026-10-03 , expense , food , 2.5 , EUR \n",
+        encoding="utf-8",
+    )
+    valid, invalid = split_valid_invalid(load_transactions_csv(file_path))
+    assert valid["id"].tolist() == ["T2"]
+    assert invalid["reason"].tolist() == ["duplicate id 'T1'", "duplicate id 'T1'"]
+    assert overview(valid)["expenses"].tolist() == [2.5]
 
 
 def test_invalid_json_records_are_rejected(tmp_path):

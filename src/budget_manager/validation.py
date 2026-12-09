@@ -1,7 +1,7 @@
 import math
 from datetime import datetime
 
-from budget_manager.models import ALLOWED_KINDS, ALLOWED_CATEGORIES, ALLOWED_CURRENCIES
+from budget_manager.models import ALLOWED_KINDS, ALLOWED_CATEGORIES, ALLOWED_CURRENCIES, MAX_AMOUNT
 
 
 def validate_id(transaction_id):
@@ -27,12 +27,14 @@ def validate_category(category):
 def validate_amount(amount):
     try:
         number = float(amount)
-    except ValueError:
-        raise ValueError(f"amount must be a number, got '{amount}'")
+    except ValueError as error:
+        raise ValueError(f"amount must be a number, got '{amount}'") from error
     if not math.isfinite(number):
         raise ValueError(f"amount must be a finite number, got '{amount}'")
     if number <= 0:
         raise ValueError(f"amount must be greater than 0, got {number}")
+    if number > MAX_AMOUNT:
+        raise ValueError(f"amount must be at most {MAX_AMOUNT}, got {number}")
     return number
 
 
@@ -42,8 +44,8 @@ def validate_date(date):
         raise ValueError(error_message)
     try:
         datetime.strptime(date, "%Y-%m-%d")
-    except ValueError:
-        raise ValueError(error_message)
+    except ValueError as error:
+        raise ValueError(error_message) from error
     return date
 
 
@@ -60,8 +62,8 @@ def validate_month(month):
         raise ValueError(error_message)
     try:
         datetime.strptime(month, "%Y-%m")
-    except ValueError:
-        raise ValueError(error_message)
+    except ValueError as error:
+        raise ValueError(error_message) from error
     return month
 
 

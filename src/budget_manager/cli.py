@@ -108,6 +108,8 @@ def print_reports(selected, args):
 
 def export_reports(selected, input_file, output_dir):
     folder = Path(output_dir)
+    if folder.exists() and not folder.is_dir():
+        raise ValueError(f"--output-dir {folder} is a file, choose a folder")
     for name in REPORT_FILES:
         if (folder / name).resolve() == Path(input_file).resolve():
             raise ValueError(f"refusing to overwrite the input file {input_file}, choose another --output-dir")
@@ -122,6 +124,8 @@ def export_json_to_csv(output):
     output = Path(output)
     if output.exists():
         raise ValueError(f"{output} already exists, choose a new file name")
+    if not output.parent.is_dir():
+        raise ValueError(f"folder {output.parent} does not exist, create it first")
     records = load_transactions(DATA_FILE)
     if not records:
         raise ValueError(f"{DATA_FILE} has no transactions to export")
@@ -194,6 +198,9 @@ def main():
             if errors:
                 sys.exit(1)
 
+    except FileNotFoundError as error:
+        print(f"error: {error}", file=sys.stderr)
+        sys.exit(1)
     except ValueError as error:
         print(f"error: {error}", file=sys.stderr)
         sys.exit(1)
