@@ -156,7 +156,16 @@ invalid JSON records) and an export/read-back check that also confirms the input
 
 ## Interpretation
 
-(see Step 8b)
+Based on `data/sample_valid.csv`:
+
+1. **Rent dominates spending.** Rent is 1300.00 of 2170.25 EUR of expenses (59.90%), more than five times
+   the next category (food, 239.55 EUR, 11.04%).
+2. **The EUR balance fell from October to November**, from 631.55 to 398.20. Both months have 12 transactions,
+   but income dropped by 200 (1700 → 1500, no school income in November) while expenses rose by 33.35
+   (1068.45 → 1101.80).
+
+**Limitation:** the data is a small sample created for testing (24 transactions over 2 months, and only 5 in USD),
+so these findings describe this sample only, not a real spending pattern.
 
 ## Submitted version
 
