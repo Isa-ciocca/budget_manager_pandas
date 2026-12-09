@@ -29,7 +29,7 @@ CSV with exactly these columns: `id, date, kind, category, amount, currency`.
 | date | a real calendar date written `YYYY-MM-DD` (`2026-02-31` is rejected) |
 | kind | `income` or `expense` |
 | category | `work`, `school`, `food`, `gas`, `rent`, `shopping` |
-| amount | a finite number greater than 0 (`nan`, `inf`, `0`, negatives and text are rejected) |
+| amount | a finite number greater than 0 and at most 1,000,000,000 (`nan`, `inf`, `0`, negatives and text are rejected) |
 | currency | `EUR`, `USD` or `GBP` |
 
 Values are compared exactly (case-sensitive): `Food` or `eur` are reported as invalid, not corrected.
@@ -118,6 +118,8 @@ error: no valid transactions match month=2025-01 and category=all
 ```
 
 Row numbers count data rows: row 1 is the first line after the header.
+Blank lines are skipped and not counted. A missing file, a folder, a file with missing columns or rows with
+extra commas stop the program with a clear error message; invalid rows are reported and the analysis continues.
 
 ## Sample data
 
@@ -130,15 +132,15 @@ Row numbers count data rows: row 1 is the first line after the header.
 
 ## Tests
 
-From the `src` folder:
+From the main `budget-manager` folder:
 ```
-python3 -m pytest ../tests -v
+python3 -m pytest -v
 ```
-Expected result: `20 passed`.
-`tests/test_analysis.py` (13 tests) covers normal summaries, filters, boundary cases (zero expenses → N/A,
-29 February, the smallest amount), invalid data (invalid sample, missing columns, missing or empty file,
-invalid JSON records) and an export/read-back check that also confirms the input file is unchanged.
-`tests/test_services.py` (7 tests) covers the Release 1 commands.
+(or from `src`: `python3 -m pytest ../tests -v`). Expected result: `22 passed`.
+`tests/test_analysis.py` (15 tests) covers normal summaries, filters, boundary cases (zero expenses → N/A,
+29 February, the smallest amount), invalid data (invalid sample, missing columns, missing file, empty file,
+spaces around values with duplicate IDs, invalid JSON records) and an export/read-back check that also
+confirms the input file is unchanged. `tests/test_services.py` (7 tests) covers the Release 1 commands.
 
 ## Exit codes
 

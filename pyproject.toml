@@ -1,0 +1,10 @@
+[project]
+name = "budget-manager"
+version = "2.0.0"
+description = "Personal budget manager with a pandas analysis"
+requires-python = ">=3.13"
+dependencies = ["pandas"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -13,8 +13,8 @@ def load_transactions(path):
     try:
         with open(path, encoding="utf-8") as f:
             records = json.load(f)
-    except ValueError:
-        raise ValueError(f"{path} is not valid JSON, fix or delete the file")
+    except ValueError as error:
+        raise ValueError(f"{path} is not valid JSON, fix or delete the file") from error
     check_records(records, path)
     return records
 
